@@ -1,3 +1,4 @@
+import { getWeek3DailyReport, week3Enabled, week3JakartaDate } from '../services/week3';
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import {
@@ -151,6 +152,27 @@ export const KeuanganPage: React.FC = () => {
   const [customEndDate, setCustomEndDate] = useState<string>(() => {
     return toLocalDateString(new Date());
   });
+
+  const liveDay = week3Enabled && activeOutletId === 'all'
+    ? periodMode === 'hari_ini' ? week3JakartaDate()
+      : periodMode === 'kemarin' ? week3JakartaDate(-1)
+      : periodMode === 'custom' && customStartDate === customEndDate ? customStartDate : null
+    : null;
+  const [liveReport, setLiveReport] = useState<Awaited<ReturnType<typeof getWeek3DailyReport>> | null>(null);
+  useEffect(() => {
+    setLiveReport(null);
+    if (!liveDay) return;
+    let current = true;
+    void getWeek3DailyReport(liveDay)
+      .then((data) => { if (current) setLiveReport(data); })
+      .catch(() => { if (current) setLiveReport(null); });
+    return () => { current = false; };
+  }, [liveDay]);
+  const reportValue = (field: 'totalIncome' | 'totalExpense' | 'netProfit', original: number) => {
+    if (!liveDay) return `Rp ${original.toLocaleString('id-ID')}`;
+    if (liveReport?.date !== liveDay || !liveReport.hasTransactions) return 'Belum tersedia';
+    return `Rp ${liveReport[field].toLocaleString('id-ID')}`;
+  };
 
   // Table Filters State
   const [searchQuery, setSearchQuery] = useState('');
@@ -677,9 +699,9 @@ export const KeuanganPage: React.FC = () => {
             </div>
           </div>
           <div className="text-lg sm:text-xl xl:text-2xl font-bold text-[#1C1635] tracking-tight tabular-nums truncate">
-            Rp {totalRevenue.toLocaleString('id-ID')}
+            {reportValue('totalIncome', totalRevenue)}
           </div>
-          {totalExtraFees > 0 && (
+          {!liveDay && totalExtraFees > 0 && (
             <p className="text-[10.5px] font-medium text-slate-500 mt-1 truncate">
               Produk Rp {totalProductSales.toLocaleString('id-ID')} · Ongkir Rp {totalExtraFees.toLocaleString('id-ID')}
             </p>
@@ -697,7 +719,7 @@ export const KeuanganPage: React.FC = () => {
             </div>
           </div>
           <div className="text-lg sm:text-xl xl:text-2xl font-bold text-[#1C1635] tracking-tight tabular-nums truncate">
-            Rp {totalExpense.toLocaleString('id-ID')}
+            {reportValue('totalExpense', totalExpense)}
           </div>
         </div>
 
@@ -716,7 +738,7 @@ export const KeuanganPage: React.FC = () => {
               netProfit >= 0 ? 'text-[#1C1635]' : 'text-rose-500'
             }`}
           >
-            Rp {netProfit.toLocaleString('id-ID')}
+            {reportValue('netProfit', netProfit)}
           </div>
         </div>
       </div>

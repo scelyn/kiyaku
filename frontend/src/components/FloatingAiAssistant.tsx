@@ -1,3 +1,4 @@
+import { askWeek3, week3Enabled } from '../services/week3';
 import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -148,6 +149,15 @@ export const FloatingAiAssistant: React.FC<FloatingAiAssistantProps> = ({
     setMessages((prev) => [...prev, userMsg]);
     setInput('');
     setIsTyping(true);
+
+    // Preserve the existing HPP recommendations; all other messages use the finance route.
+    if (week3Enabled && !/^rekomendasi hpp\s+(dimsum|udang|takoyaki|matcha|cireng)\b/i.test(userText.trim())) {
+      void askWeek3(userText.trim())
+        .catch((err: unknown) => err instanceof Error ? err.message : 'Asisten sedang tidak tersedia.')
+        .then((answer) => setMessages((prev) => [...prev, { id: `ai-${Date.now()}`, sender: 'ai', text: answer }]))
+        .finally(() => setIsTyping(false));
+      return;
+    }
 
     setTimeout(() => {
       let aiResponse: ChatMessage;

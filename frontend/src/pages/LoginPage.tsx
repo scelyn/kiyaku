@@ -1,3 +1,4 @@
+import { loginOwner, week3Enabled } from '../services/week3';
 import React, { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, Lock, User } from 'lucide-react';
@@ -30,12 +31,12 @@ export const LoginPage: React.FC = () => {
     return <Navigate to="/dashboard" replace />;
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const trimmed = identifier.trim();
 
-    if (!trimmed || (!isValidEmail(trimmed) && !isValidPhone(trimmed))) {
-      setError('Masukkan email atau nomor HP yang valid.');
+    if (!trimmed || (!week3Enabled && !isValidEmail(trimmed) && !isValidPhone(trimmed))) {
+      setError(week3Enabled ? 'Masukkan nama pengguna Kiyaku.' : 'Masukkan email atau nomor HP yang valid.');
       return;
     }
 
@@ -45,7 +46,13 @@ export const LoginPage: React.FC = () => {
     }
 
     setError('');
-    login(trimmed);
+    try {
+      if (week3Enabled) await loginOwner(trimmed, password);
+      login(trimmed);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Gagal masuk ke Kiyaku.');
+      return;
+    }
     navigate('/dashboard', { replace: true });
   };
 
@@ -101,7 +108,7 @@ export const LoginPage: React.FC = () => {
                   htmlFor="login-identifier"
                   className="text-xs font-semibold text-slate-700 block mb-2"
                 >
-                  Email atau Nomor HP
+                  {week3Enabled ? "Nama Pengguna" : "Email atau Nomor HP"}
                 </label>
                 <div className="relative">
                   <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -113,7 +120,7 @@ export const LoginPage: React.FC = () => {
                       setIdentifier(e.target.value);
                       if (error) setError('');
                     }}
-                    placeholder="Email atau nomor HP"
+                    placeholder={week3Enabled ? "Nama pengguna Kiyaku" : "Email atau nomor HP"}
                     className="w-full pl-11 pr-4 py-3 rounded-2xl text-xs sm:text-sm bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#6C47FF]/20 focus:border-[#6C47FF] font-medium text-[#1C1635]"
                   />
                 </div>

@@ -1,3 +1,5 @@
+import { clearOwnerToken, week3Enabled } from '../services/week3';
+
 const AUTH_STORAGE_KEY = 'kiyaku_auth_session';
 
 export interface AuthSessionState {
@@ -15,6 +17,7 @@ class AuthStore {
   }
 
   private load(): AuthSessionState {
+    if (week3Enabled) return { isLoggedIn: false };
     try {
       const raw = localStorage.getItem(AUTH_STORAGE_KEY);
       if (raw) {
@@ -53,6 +56,7 @@ class AuthStore {
   }
 
   public logout(): AuthSessionState {
+    clearOwnerToken();
     // Only updates simulated auth session key; business data in localStorage stays intact.
     this.state = {
       isLoggedIn: false,

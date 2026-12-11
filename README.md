@@ -19,6 +19,7 @@ Sistem Point of Sale (POS), perhitungan Harga Pokok Penjualan (HPP), dan manajem
 - [11. Development Status](#11-development-status)
 - [12. Future Development](#12-future-development)
 - [13. Security Notes](#13-security-notes)
+- [Integrasi Asisten Usaha](#integrasi-asisten-usaha)
 
 ---
 
@@ -46,9 +47,10 @@ Aplikasi memisahkan pencatatan transaksi operasional toko secara terstruktur:
 
 | Lapisan | Teknologi | Status |
 | :--- | :--- | :--- |
-| **Frontend** | React 19, TypeScript, Vite 8, Tailwind CSS v4, React Router v7, Recharts, Lucide React | Berjalan (menggunakan `localStorage` sementara) |
+| **Frontend** | React 19, TypeScript, Vite 8, Tailwind CSS v4, React Router v7, Recharts, Lucide React | Login pemilik, chat, dan kartu laporan harian terhubung ke Express saat mode integrasi aktif. Modul prototipe masih memakai `localStorage`. |
 | **Database** | PostgreSQL `17` (`17.11`), PL/pgSQL (`kiyaku_db`) | Skema, trigger, view, & data master terdokumentasi di `database/` |
-| **Backend API** | Node.js + TypeScript | Dalam tahap perencanaan / pengembangan |
+| **Backend API** | Node.js + Express | Menyediakan login pemilik, laporan harian, dan endpoint chat untuk FastAPI. |
+| **Layanan AI** | Python + FastAPI, Gemini API | Teruji lokal dengan pemilih fungsi mock. Gemini live masih menunggu pengujian tim. |
 
 ### Menjalankan Frontend Secara Lokal
 
@@ -62,8 +64,7 @@ Aplikasi frontend berada di folder [`frontend/`](./frontend/) (konfigurasi scrip
    ```bash
    npm install
    ```
-3. Atur `GEMINI_API_KEY` pada file `.env.local` (mengacu pada `.env.example` di `frontend/`).
-4. Jalankan aplikasi dalam mode pengembangan:
+3. Jalankan aplikasi dalam mode pengembangan:
    ```bash
    npm run dev
    ```
@@ -78,16 +79,20 @@ Aplikasi frontend berada di folder [`frontend/`](./frontend/) (konfigurasi scrip
 ```mermaid
 flowchart LR
     UI["Frontend SPA<br/>(React + Vite + TypeScript)"]
-    API["Backend REST API<br/>(Node.js + TypeScript — Dalam Pengembangan)"]
+    API["Backend REST API<br/>(Node.js + Express)"]
+    AI["Asisten Keuangan<br/>(Python + FastAPI)"]
     DB[("PostgreSQL 17<br/>kiyaku_db (Asia/Jakarta)")]
 
-    UI -- "Saat ini: localStorage<br/>Target: HTTP/JSON" --> API
+    UI -- "Login pemilik, chat, laporan harian" --> API
+    API -- "Permintaan chat" --> AI
+    AI -- "Baca laporan harian" --> API
     API -- "SQL / Pool" --> DB
 ```
 
 - **Frontend (`frontend/`):** Menyediakan antarmuka Dashboard, Transaksi POS, Produk & HPP, Keuangan, Outlet, Laporan, dan Pengaturan Profil.
 - **Database (`database/`):** Menegakkan integritas finansial dan HPP langsung pada lapisan database melalui `CHECK` constraint, `FOREIGN KEY`, trigger siklus hidup transaksi (`DRAFT -> COMPLETED / CANCELLED`), ledger `account_transactions`, view saldo `v_account_balances`, serta `transaction_audit_logs`.
-- **Backend (`Node.js + TypeScript`):** Masih dalam tahap pengembangan untuk menjembatani autentikasi, otorisasi peran/outlet, dan endpoint transaksi antara frontend dan PostgreSQL 17.
+- **Backend (`backend/`):** Express menyediakan autentikasi pemilik dan endpoint yang dipakai integrasi asisten. Laporan tim memakai PostgreSQL melalui konfigurasi Express.
+- **Layanan AI (`ai-service/`):** FastAPI memilih fungsi laporan dan menyusun jawaban dari angka Express. Konfigurasi dan kontrak API ada di [README AI](./ai-service/README.md).
 
 ---
 
@@ -97,8 +102,11 @@ flowchart LR
 kiyaku/
 ├── README.md                                  # Dokumentasi utama project
 ├── .gitignore                                 # Aturan Git root (proteksi kredensial & backup sensitif)
+├── backend/                                   # Backend Express
+├── ai-service/                                # Layanan FastAPI dan README AI
 ├── docs/
-│   └── README.md                              # Indeks pusat dokumentasi proyek
+│   ├── README.md                              # Indeks pusat dokumentasi proyek
+│   └── HASIL-UJI-ASISTEN-WEEK4.md              # Bukti tes dan status pengujian tim
 ├── database/
 │   ├── README.md                              # Ikhtisar arsitektur & inventaris database kiyaku_db
 │   ├── exports/
@@ -186,14 +194,14 @@ Untuk menampung atau memulihkan skema `kiyaku_db` pada lingkungan pengembangan l
 
 - **Frontend (`frontend/`):** UI/UX dan modul fungsional berjalan pada sisi klien menggunakan `localStorage`; beberapa penyempurnaan validasi bisnis lanjutan (konsistensi diskon 100%, sumber dana eksternal, validasi harga produk & kalkulator margin) masih berlangsung secara bertahap.
 - **Database (`database/`):** Skema PostgreSQL 17 (`23` tabel, `13` function, `21` trigger, `1` view, `18` index eksplisit) dan data master awal sudah dirancang serta didokumentasikan berdasarkan file export aktual.
-- **Backend (`Node.js + TypeScript`):** **Belum tersedia / masih dalam tahap pengembangan**, sehingga frontend belum terhubung ke PostgreSQL 17.
+- **Backend (`backend/`):** Login pemilik, laporan harian, dan alur chat Express → FastAPI sudah berjalan di demo lokal. PostgreSQL tim dan Gemini live masih menunggu pengujian.
 
 ---
 
 ## 12. Future Development
 
-1. Pengembangan backend REST API menggunakan **Node.js + TypeScript** yang terhubung ke PostgreSQL 17 (`kiyaku_db`).
-2. Implementasi autentikasi pengguna berbasis JWT/session menggunakan tabel `users`, `roles`, dan `user_outlets`.
+1. Verifikasi backend REST API Express dengan PostgreSQL tim.
+2. Lanjutkan integrasi autentikasi dan akses lintas peran serta outlet sesuai skema tim.
 3. Sinkronisasi alur transaksi antara frontend dan backend (termasuk peninjauan aturan `gross_amount > 0` pada trigger/constraint apabila fitur diskon 100% / Rp0 diberlakukan di produksi).
 4. Penyusunan skrip migrasi terstruktur dan eksekusi pengujian integrasi database end-to-end.
 
@@ -204,3 +212,35 @@ Untuk menampung atau memulihkan skema `kiyaku_db` pada lingkungan pengembangan l
 - **Jangan commit file environment maupun kredensial:** `.env`, `.env.*`, password database, JWT secret, maupun API key dilindungi oleh [`.gitignore`](./.gitignore) root dan [`frontend/.gitignore`](./frontend/.gitignore).
 - **Kebersihan Export SQL:** Arsip [`database/exports/kiyaku_db.sql`](./database/exports/kiyaku_db.sql) saat ini tidak memuat data tabel `users` (`password_hash`) maupun catatan transaksi pelanggan; dump atau backup di masa mendatang yang berisi data produksi/PII tidak boleh di-commit ke repository publik.
 - **Audit & Integritas Data:** Proteksi trigger database menolak pengubahan/penghapusan riwayat transaksi final (`COMPLETED`/`CANCELLED`) serta melindungi tabel `transaction_audit_logs`.
+
+---
+
+## Integrasi Asisten Usaha
+
+Bagian ini menjelaskan alur asisten dan cara menjalankan pengujian bersama tim. Kontrak API, konfigurasi Gemini, dan detail batas permintaan ada di [README AI](./ai-service/README.md). Bukti pengujian lengkap ada di [catatan hasil uji asisten](./docs/HASIL-UJI-ASISTEN-WEEK4.md).
+
+### Alur
+
+1. Layar login yang sudah ada mengirim nama pengguna dan kata sandi pemilik ke Express. Token pemilik dipegang di memori tab dan dibuang pada logout atau reload. Tidak ada kunci di frontend.
+2. Chat **Asisten Usaha** memanggil `POST /api/v1/ai/ask` dengan `source: "express"`. Express memeriksa akses owner dan meneruskan ke FastAPI. Jika URL FastAPI atau URL laporan kosong, chat menampilkan pesan layanan tidak tersedia. Tombol rekomendasi HPP prototipe yang sudah ada tetap terpisah dari jalur laporan ini.
+3. FastAPI menolak topik yang tidak relevan sebelum memanggil Gemini atau membaca laporan. Gemini hanya boleh mengonfirmasi fungsi yang sudah disetujui server, meminta klarifikasi, atau menolak. FastAPI membaca `GET /api/v1/reports/daily?date=YYYY-MM-DD` dengan token pemilik yang diteruskan di jaringan privat. Respons laporan tidak dikirim ke Gemini. Saat memakai `ASSISTANT_MODE=mock`, pemilih fungsi berjalan lokal dan data tetap dari Express bila `KIYAKU_REPORTS_URL` diaktifkan.
+4. Di **Keuangan**, kartu Pendapatan, Pengeluaran, dan Laba Bersih memakai API yang sama untuk **satu tanggal dan Semua Outlet**. Grafik, tabel, periode multihari, filter per lokasi, dan modul lain tidak dimigrasikan di patch ini. Jika permintaan harian gagal, kartu itu menampilkan “Belum tersedia”, bukan angka lokal.
+5. Selisih kas dihitung dari sesi yang ditutup pada tanggal yang sama, zona waktu WIB. Sesi belum tutup menghasilkan nilai kosong, bukan nol. Rumus laba di versi integrasi mengikuti Express saat ini (pemasukan dikurangi pengeluaran); tim perlu memastikan rumus ini yang disetujui untuk menggantikan perhitungan HPP frontend lama.
+
+### Jalankan untuk tes tim
+
+Gunakan database PostgreSQL **khusus pengujian** dengan skema backend dan akun pemilik yang sudah disiapkan tim. Skema yang dipakai layanan Express ada di [migrasi backend](./backend/src/db/migrations/001_init_schema.sql). Jangan jalankan migrasi/seed terhadap database produksi. Pastikan ada satu tanggal bertanggal WIB dengan transaksi dan sesi kas tertutup.
+
+- **Express** (folder `backend`): `npm ci`, isi konfigurasi database dan JWT di server, set `HOST=127.0.0.1`, `PORT=5700` dan `FASTAPI_CHAT_URL=http://127.0.0.1:8010/api/v1/assistant/chat`, lalu `npm start`.
+- **FastAPI** (folder `ai-service`): pakai virtualenv Python, instal `requirements.txt`, set `KIYAKU_REPORTS_URL=http://127.0.0.1:5700/api/v1/reports/daily`. Untuk Gemini sungguhan, set `ASSISTANT_MODE=gemini`, `GEMINI_MODEL` yang aktif untuk akun tim, dan `GEMINI_API_KEY` sebagai secret di server. Jalankan `python -m uvicorn main:app --host 127.0.0.1 --port 8010`. Jangan buka FastAPI langsung ke internet; komunikasi antarlayanan harus lewat jaringan tepercaya.
+- **Frontend** (folder `frontend`): `npm ci`, lalu `VITE_KIYAKU_BACKEND_URL=http://127.0.0.1:5700/api/v1 npm run dev`. Masuk dengan akun pemilik Kiyaku. Buka **Keuangan → Semua Outlet → pilih tepat satu tanggal**, kemudian tanya di chat: “Berapa laba 2026-12-08?” (ganti dengan tanggal uji). Jangan melaporkan data simulasi sebagai data UMKM.
+
+### Bukti pengujian lokal · 11 Desember 2026
+
+- Frontend: build Vite dan pemeriksaan TypeScript lulus.
+- Backend: 31 tes Express lulus. FastAPI: 17 tes lulus, termasuk perlindungan prompt injection dengan respons Gemini tiruan dan pencegahan penggunaan angka demo saat URL integrasi kosong.
+- Uji HTTP pada paket demo lokal melalui Express dan FastAPI, dengan repositori laporan uji: 16/16 pertanyaan di luar konteks ditolak tanpa pembacaan laporan. Lihat [daftar 16 pertanyaan dan hasilnya](./ai-service/README.md#hasil-uji-pertanyaan-di-luar-konteks).
+- Lima metrik chat sama dengan respons Laporan Harian Express pada tanggal uji. Laba Rp200.000, selisih tunai −Rp5.000 dan QRIS Rp0. Tanggal tanpa laporan dan sesi yang belum ditutup tidak dipalsukan menjadi Rp0. Express memberi respons 503 yang jelas ketika FastAPI dihentikan.
+- ZIP Week 4 membatasi chat **10 pertanyaan per 60 detik per akun pemilik**. Permintaan berikutnya mendapat HTTP 429 dan chat menampilkan waktu tunggu. Detail ada di README AI.
+
+Jalankan tes Express dengan `npm --prefix backend test` dan tes FastAPI sesuai [README AI](./ai-service/README.md). Demo browser dengan data simulasi sudah lulus. PostgreSQL tim, Gemini live, dan akses FastAPI dari backend tim secara online masih menunggu verifikasi.
