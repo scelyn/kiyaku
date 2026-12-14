@@ -3,9 +3,7 @@ import { AppError } from '../../shared/errors.js';
 import { getDailyReport, getProductHppReport } from '../reports/reports.service.js';
 
 /**
- * Ask the external Gemini API financial assistant grounded in recorded store data.
- * @param {string} question
- * @param {{ reportsRepo?: any, fetchImpl?: typeof fetch, apiKey?: string, model?: string }} [deps]
+ * Ask the external Gemini API financial assistant grounded in kiyaku_db data.
  */
 export async function askFinancialAssistant(question, deps = {}) {
   const apiKey = deps.apiKey ?? env.GEMINI_API_KEY;
@@ -21,8 +19,10 @@ export async function askFinancialAssistant(question, deps = {}) {
       date: dailyReport.date,
       totalIncome: dailyReport.totalIncome,
       totalExpense: dailyReport.totalExpense,
+      totalHpp: dailyReport.totalHpp,
+      grossProfit: dailyReport.grossProfit,
       netProfit: dailyReport.netProfit,
-      recentDiscrepancies: dailyReport.discrepancyHistory.slice(0, 5),
+      accountBalances: dailyReport.accountBalances,
     },
     productsHpp: productsHpp.map((p) => ({
       name: p.name,
@@ -35,13 +35,13 @@ export async function askFinancialAssistant(question, deps = {}) {
 
   const prompt = [
     'You are the financial assistant for UMKM Jajanan Kiyaku.',
-    'Answer concisely based ONLY on the recorded JSON data below.',
+    'Answer concisely in Indonesian based ONLY on the recorded JSON data below.',
     `Data: ${JSON.stringify(contextPayload)}`,
     `Owner question: ${question}`,
   ].join('\n');
 
   const fetchImpl = deps.fetchImpl || fetch;
-  const model = deps.model || 'gemini-2.5-flash';
+  const model = deps.model || 'gemini-3.5-flash-lite';
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
 
   let response;

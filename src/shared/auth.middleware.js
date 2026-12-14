@@ -28,7 +28,7 @@ export function signAccessToken(user, options = {}) {
   const secret = resolveJwtSecret(options.jwtSecret);
   const expiresIn = options.expiresIn || env.JWT_EXPIRES_IN;
   return jwt.sign(
-    { sub: user.id, username: user.username, role: user.role },
+    { sub: user.id, email: user.email, name: user.name, role: user.role },
     secret,
     { expiresIn }
   );
@@ -55,7 +55,8 @@ export function createAuthenticateMiddleware(options = {}) {
       const payload = jwt.verify(token, secret);
       req.user = {
         id: payload.sub,
-        username: payload.username,
+        email: payload.email,
+        name: payload.name,
         role: payload.role,
       };
       return next();

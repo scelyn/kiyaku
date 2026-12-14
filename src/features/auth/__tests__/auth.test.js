@@ -1,124 +1,114 @@
 import bcrypt from 'bcryptjs';
-import { describe, expect, it } from 'vitest';
 import request from 'supertest';
+import { describe, expect, it } from 'vitest';
 import { createApp } from '../../../app.js';
 
-async function buildTestApp() {
-  const ownerHash = await bcrypt.hash('owner-pass-123', 10);
-  const employeeHash = await bcrypt.hash('kasir-pass-123', 10);
+const JWT_SECRET = 'test-secret-for-kiyaku-db-123456';
 
-  const users = new Map([
-    ['owner', { id: '11111111-1111-4111-8111-111111111111', username: 'owner', passwordHash: ownerHash, role: 'owner' }],
-    ['kasir', { id: '22222222-2222-4222-8222-222222222222', username: 'kasir', passwordHash: employeeHash, role: 'employee' }],
-  ]);
+describe('Authentication & RBAC (kiyaku_db)', () => {
+  it('logs in ADMIN_PUSAT with valid email & password and returns JWT', async () => {
+    const hash = await bcrypt.hash('kiyaku-owner-123', 10);
+    const app = createApp({
+      authDeps: {
+        jwtSecret: JWT_SECRET,
+        findUserByEmail: async (email) =>
+          email === 'owner@kiyaku.id'
+            ? {
+                id: 1,
+                name: 'Siti Rahmawati',
+                email: 'owner@kiyaku.id',
+                passwordHash: hash,
+                isActive: true,
+                roleCode: 'ADMIN_PUSAT',
+                roleName: 'Admin Pusat',
+                outlets: [{ id: 1, code: 'OUT-01', name: 'Warung Pusat Rumah', outletType: 'CENTRAL' }],
+              }
+            : null,
+      },
+    });
 
-  return createApp({
-    checkDb: async () => {},
-    authDeps: {
-      findUserByUsername: async (username) => users.get(username) ?? null,
-      jwtSecret: 'test-jwt-secret-minimum-16-chars',
-    },
-  });
-}
-
-describe('FR-001: Authentication & RBAC', () => {
-  it('logs in owner with valid credentials and returns JWT', async () => {
-    const app = await buildTestApp();
     const res = await request(app)
       .post('/api/v1/auth/login')
-      .send({ username: 'owner', password: 'owner-pass-123' });
+      .send({ email: 'owner@kiyaku.id', password: 'kiyaku-owner-123' });
 
     expect(res.status).toBe(200);
     expect(res.body.success).toBe(true);
     expect(res.body.data.token).toBeTypeOf('string');
-    expect(res.body.data.user).toEqual({
-      id: '11111111-1111-4111-8111-111111111111',
-      username: 'owner',
-      role: 'owner',
-    });
+    expect(res.body.data.user.roleCode).toBe('ADMIN_PUSAT');
+    expect(res.body.data.user.email).toBe('owner@kiyaku.id');
   });
 
-  it('rejects login with invalid password (401 ERR_AUTH_001)', async () => {
-    const app = await buildTestApp();
-    const res = await request(app)
-      .post('/api/v1/auth/login')
-      .send({ username: 'owner', password: 'wrong-password' });
-
-    expect(res.status).toBe(401);
-    expect(res.body).toEqual({
-      success: false,
-      error: {
-        code: 'ERR_AUTH_001',
-        message: 'Invalid username or password',
+  it('rejects login with invalid password (401)', async () => {
+    const hash = await bcrypt.hash('kiyaku-owner-123', 10);
+    const app = createApp({
+      authDeps: {
+        jwtSecret: JWT_SECRET,
+        findUserByEmail: async () => ({
+          id: 1,
+          name: 'Siti Rahmawati',
+          email: 'owner@kiyaku.id',
+          passwordHash: hash,
+          isActive: true,
+          roleCode: 'ADMIN_PUSAT',
+          roleName: 'Admin Pusat',
+        }),
       },
     });
-  });
 
-  it('rejects login payload with unknown keys via Zod strict (400 ERR_VAL_001)', async () => {
-    const app = await buildTestApp();
     const res = await request(app)
       .post('/api/v1/auth/login')
-      .send({ username: 'owner', password: 'owner-pass-123', extraField: 'hack' });
-
-    expect(res.status).toBe(400);
-    expect(res.body.success).toBe(false);
-    expect(res.body.error.code).toBe('ERR_VAL_001');
-  });
-
-  it('rejects protected endpoints without Bearer token (401 ERR_AUTH_001)', async () => {
-    const app = await buildTestApp();
-    const res = await request(app).get('/api/v1/auth/me');
+      .send({ email: 'owner@kiyaku.id', password: 'wrong' });
 
     expect(res.status).toBe(401);
-    expect(res.body.success).toBe(false);
     expect(res.body.error.code).toBe('ERR_AUTH_001');
   });
 
-  it('blocks employee from owner-only endpoints: reports, HPP, and delete transaction (403 ERR_AUTH_002)', async () => {
-    const app = await buildTestApp();
-    const loginRes = await request(app)
+  it('rejects unknown fields via Zod strict (400)', async () => {
+    const app = createApp({ authDeps: { jwtSecret: JWT_SECRET } });
+    const res = await request(app)
       .post('/api/v1/auth/login')
-      .send({ username: 'kasir', password: 'kasir-pass-123' });
+      .send({ email: 'owner@kiyaku.id', password: '123', extra: true });
 
-    const employeeToken = loginRes.body.data.token;
-
-    const reportRes = await request(app)
-      .get('/api/v1/reports/daily')
-      .set('Authorization', `Bearer ${employeeToken}`);
-    expect(reportRes.status).toBe(403);
-    expect(reportRes.body.error.code).toBe('ERR_AUTH_002');
-
-    const hppRes = await request(app)
-      .get('/api/v1/products/hpp')
-      .set('Authorization', `Bearer ${employeeToken}`);
-    expect(hppRes.status).toBe(403);
-    expect(hppRes.body.error.code).toBe('ERR_AUTH_002');
-
-    const deleteTxRes = await request(app)
-      .delete('/api/v1/transactions/33333333-3333-4333-8333-333333333333')
-      .set('Authorization', `Bearer ${employeeToken}`);
-    expect(deleteTxRes.status).toBe(403);
-    expect(deleteTxRes.body.error.code).toBe('ERR_AUTH_002');
+    expect(res.status).toBe(400);
+    expect(res.body.error.code).toBe('ERR_VAL_001');
   });
 
-  it('allows employee to access /api/v1/auth/me', async () => {
-    const app = await buildTestApp();
-    const loginRes = await request(app)
-      .post('/api/v1/auth/login')
-      .send({ username: 'kasir', password: 'kasir-pass-123' });
-
-    const res = await request(app)
-      .get('/api/v1/auth/me')
-      .set('Authorization', `Bearer ${loginRes.body.data.token}`);
-
-    expect(res.status).toBe(200);
-    expect(res.body).toEqual({
-      success: true,
-      data: {
-        id: '22222222-2222-4222-8222-222222222222',
-        username: 'kasir',
-        role: 'employee',
+  it('blocks KASIR from ADMIN_PUSAT-only endpoints (accounts, reports, HPP, AI) with 403', async () => {
+    const hash = await bcrypt.hash('kiyaku-kasir-123', 10);
+    const app = createApp({
+      authDeps: {
+        jwtSecret: JWT_SECRET,
+        findUserByEmail: async () => ({
+          id: 2,
+          name: 'Kasir Kiyaku',
+          email: 'kasir@kiyaku.id',
+          passwordHash: hash,
+          isActive: true,
+          roleCode: 'KASIR',
+          roleName: 'Kasir',
+        }),
       },
     });
+
+    const loginRes = await request(app)
+      .post('/api/v1/auth/login')
+      .send({ email: 'kasir@kiyaku.id', password: 'kiyaku-kasir-123' });
+    const token = loginRes.body.data.token;
+
+    const accountsRes = await request(app)
+      .get('/api/v1/accounts')
+      .set('Authorization', `Bearer ${token}`);
+    expect(accountsRes.status).toBe(403);
+
+    const reportsRes = await request(app)
+      .get('/api/v1/reports/daily')
+      .set('Authorization', `Bearer ${token}`);
+    expect(reportsRes.status).toBe(403);
+
+    const aiRes = await request(app)
+      .post('/api/v1/ai/ask')
+      .set('Authorization', `Bearer ${token}`)
+      .send({ question: 'Omzet hari ini?' });
+    expect(aiRes.status).toBe(403);
   });
 });

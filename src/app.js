@@ -2,11 +2,13 @@ import crypto from 'node:crypto';
 import express from 'express';
 import cors from 'cors';
 import routes from './routes/routes.js';
+import { createAccountsRouter } from './features/accounts/accounts.routes.js';
 import { createAiRouter } from './features/ai/ai.routes.js';
 import { createAuthRouter } from './features/auth/auth.routes.js';
-import { createCashSessionsRouter } from './features/cash-sessions/cash-sessions.routes.js';
-import { createNotesRouter } from './features/notes/notes.routes.js';
+import { createCatalogRouter } from './features/catalog/catalog.routes.js';
+import { createOutletsRouter } from './features/outlets/outlets.routes.js';
 import { createProductsRouter, createReportsRouter } from './features/reports/reports.routes.js';
+import { createUsersRouter } from './features/users/users.routes.js';
 import {
   createExpensesRouter,
   createTransactionsRouter,
@@ -16,21 +18,23 @@ import { AppError } from './shared/errors.js';
 import { logger } from './shared/logger.js';
 
 /**
- * Create and configure the Express application without binding a port.
+ * Create and configure the Express application for kiyaku_db without binding a port.
  */
 export function createApp({
   checkDb = checkDbConnection,
   authDeps = {},
-  cashSessionsDeps = {},
-  notesDeps = {},
+  outletsDeps = {},
+  accountsDeps = {},
+  catalogDeps = {},
   transactionsDeps = {},
   reportsDeps = {},
+  usersDeps = {},
   aiDeps = {},
 } = {}) {
   const app = express();
 
   app.use(cors({ origin: '*' }));
-  app.use(express.json());
+  app.use(express.json({ limit: '5mb' }));
 
   app.use((req, res, next) => {
     const reqId = req.headers['x-request-id'] || crypto.randomUUID();
@@ -53,36 +57,29 @@ export function createApp({
   });
 
   app.get('/healthz', (_req, res) => {
-    res.status(200).json({
-      success: true,
-      data: { status: 'ok' },
-    });
+    res.status(200).json({ success: true, data: { status: 'ok' } });
   });
 
   app.get('/readyz', async (_req, res) => {
     try {
       await checkDb();
-      res.status(200).json({
-        success: true,
-        data: { status: 'ready', database: 'connected' },
-      });
+      res.status(200).json({ success: true, data: { status: 'ready', database: 'connected' } });
     } catch (error) {
       logger.error({ err: error }, 'Readiness probe failed');
       res.status(503).json({
         success: false,
-        error: {
-          code: 'ERR_SYS_001',
-          message: 'Database is not ready',
-        },
+        error: { code: 'ERR_SYS_001', message: 'Database is not ready' },
       });
     }
   });
 
   app.use('/api/v1/auth', createAuthRouter(authDeps));
-  app.use('/api/v1/cash-sessions', createCashSessionsRouter({ jwtSecret: authDeps.jwtSecret, ...cashSessionsDeps }));
-  app.use('/api/v1/notes', createNotesRouter({ jwtSecret: authDeps.jwtSecret, ...notesDeps }));
-  app.use('/api/v1/expenses', createExpensesRouter({ jwtSecret: authDeps.jwtSecret, ...transactionsDeps }));
+  app.use('/api/v1/users', createUsersRouter({ jwtSecret: authDeps.jwtSecret, ...usersDeps }));
+  app.use('/api/v1/outlets', createOutletsRouter({ jwtSecret: authDeps.jwtSecret, ...outletsDeps }));
+  app.use('/api/v1/accounts', createAccountsRouter({ jwtSecret: authDeps.jwtSecret, ...accountsDeps }));
+  app.use('/api/v1/catalog', createCatalogRouter({ jwtSecret: authDeps.jwtSecret, ...catalogDeps }));
   app.use('/api/v1/transactions', createTransactionsRouter({ jwtSecret: authDeps.jwtSecret, ...transactionsDeps }));
+  app.use('/api/v1/expenses', createExpensesRouter({ jwtSecret: authDeps.jwtSecret, ...transactionsDeps }));
   app.use('/api/v1/reports', createReportsRouter({ jwtSecret: authDeps.jwtSecret, ...reportsDeps }));
   app.use('/api/v1/products', createProductsRouter({ jwtSecret: authDeps.jwtSecret, ...reportsDeps }));
   app.use('/api/v1/ai', createAiRouter({ jwtSecret: authDeps.jwtSecret, reportsRepo: reportsDeps.repo, ...aiDeps }));
@@ -92,10 +89,7 @@ export function createApp({
   app.use((_req, res) => {
     res.status(404).json({
       success: false,
-      error: {
-        code: 'ERR_NOT_FOUND_001',
-        message: 'Route not found',
-      },
+      error: { code: 'ERR_NOT_FOUND_001', message: 'Route not found' },
     });
   });
 

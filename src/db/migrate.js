@@ -1,59 +1,33 @@
-import fs from 'node:fs/promises';
-import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pool } from '../shared/db.js';
 import { logger } from '../shared/logger.js';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const migrationsDir = path.join(__dirname, 'migrations');
-
 /**
- * Run pending SQL migrations in lexical order inside a transaction.
+ * Verify that the imported kiyaku_db schema (23 tables + v_account_balances) is present.
  */
 export async function runMigrations() {
-  const client = await pool.connect();
-  try {
-    await client.query(`
-      CREATE TABLE IF NOT EXISTS schema_migrations (
-        filename VARCHAR(255) PRIMARY KEY,
-        applied_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-      );
-    `);
-
-    const files = (await fs.readdir(migrationsDir)).filter((f) => f.endsWith('.sql')).sort();
-
-    for (const file of files) {
-      const { rowCount } = await client.query(
-        'SELECT 1 FROM schema_migrations WHERE filename = $1',
-        [file]
-      );
-      if (rowCount > 0) continue;
-
-      const sql = await fs.readFile(path.join(migrationsDir, file), 'utf8');
-      await client.query('BEGIN');
-      try {
-        await client.query(sql);
-        await client.query('INSERT INTO schema_migrations (filename) VALUES ($1)', [file]);
-        await client.query('COMMIT');
-        logger.info({ migration: file }, 'Applied database migration');
-      } catch (err) {
-        await client.query('ROLLBACK');
-        throw err;
-      }
-    }
-  } finally {
-    client.release();
+  const { rows } = await pool.query(`
+    SELECT
+      (SELECT count(*)::int FROM information_schema.tables WHERE table_schema = 'public' AND table_type = 'BASE TABLE') AS table_count,
+      to_regclass('public.v_account_balances') IS NOT NULL AS has_balance_view
+  `);
+  const { table_count: tableCount, has_balance_view: hasBalanceView } = rows[0];
+  if (tableCount < 23 || !hasBalanceView) {
+    throw new Error(
+      `kiyaku_db schema is incomplete (tables=${tableCount}, hasBalanceView=${hasBalanceView}). Import database/exports/kiyaku_db.sql first.`
+    );
   }
+  logger.info({ tableCount, hasBalanceView }, 'Verified kiyaku_db schema');
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   runMigrations()
     .then(async () => {
       await pool.end();
-      logger.info('Database migrations completed');
+      logger.info('Database schema check completed');
     })
     .catch(async (err) => {
-      logger.error({ err }, 'Database migration failed');
+      logger.error({ err }, 'Database schema check failed');
       await pool.end();
       process.exit(1);
     });

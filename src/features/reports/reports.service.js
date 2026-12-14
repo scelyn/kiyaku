@@ -1,34 +1,15 @@
 import { reportsRepository } from './reports.repository.js';
 
 export async function getDailyReport({ date } = {}, repo = reportsRepository) {
-  const summary = await repo.getDailySummary({ date });
-  const netProfit = summary.totalIncome - summary.totalExpense;
-
-  return {
-    date: summary.date,
-    totalIncome: summary.totalIncome,
-    totalExpense: summary.totalExpense,
-    netProfit,
-    cashIncome: summary.cashIncome,
-    qrisIncome: summary.qrisIncome,
-    discrepancyHistory: summary.discrepancyHistory,
-  };
+  return repo.getSummary({ date });
 }
 
 export async function getProductHppReport(repo = reportsRepository) {
   const products = await repo.getProductsHpp();
-
-  return products.map((product) => {
-    const marginAmount = product.sellingPrice - product.hppCost;
+  return products.map((p) => {
+    const marginAmount = p.sellingPrice - p.hppCost;
     const marginPercent =
-      product.sellingPrice > 0
-        ? Number(((marginAmount / product.sellingPrice) * 100).toFixed(2))
-        : 0;
-
-    return {
-      ...product,
-      marginAmount,
-      marginPercent,
-    };
+      p.sellingPrice > 0 ? Number(((marginAmount / p.sellingPrice) * 100).toFixed(2)) : 0;
+    return { ...p, marginAmount, marginPercent };
   });
 }

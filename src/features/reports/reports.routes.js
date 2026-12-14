@@ -7,8 +7,9 @@ export function createReportsRouter({ repo, jwtSecret } = {}) {
   const authenticate = createAuthenticateMiddleware({ jwtSecret });
   const controllers = createReportsControllers(repo);
 
-  router.use(authenticate, requireRole('owner'));
+  router.use(authenticate, requireRole('ADMIN_PUSAT'));
   router.get('/daily', controllers.daily);
+  router.get('/hpp', controllers.hpp);
 
   return router;
 }
@@ -18,7 +19,7 @@ export function createProductsRouter({ repo, jwtSecret } = {}) {
   const authenticate = createAuthenticateMiddleware({ jwtSecret });
   const controllers = createReportsControllers(repo);
 
-  router.use(authenticate, requireRole('owner'));
+  router.use(authenticate, requireRole('ADMIN_PUSAT'));
   router.get('/hpp', controllers.hpp);
 
   return router;
