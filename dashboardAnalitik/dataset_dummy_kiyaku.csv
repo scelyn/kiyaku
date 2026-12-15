@@ -1,0 +1,144 @@
+TANGGAL,URAIAN,PEMASUKAN,PENGELUARAN,SALDO,PEMASUKAN_ANALISIS,PENGELUARAN_ANALISIS,STATUS_TRANSAKSI,KATEGORI_TRANSAKSI,LOKASI_PENJUALAN,STATUS_KONFIRMASI_OWNER,FLAG_PENDAPATAN_PENJUALAN,FLAG_ADA_PENGELUARAN
+,SALDO AWAL,,,0,,,Saldo Awal,Saldo Awal,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,False
+2026-01-05,SETORAN MODAL AWAL USAHA,4500000.0,,4500000,4500000.0,0.0,Pemasukan,Modal Masuk,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,False
+2026-01-06,TAMBAHAN SISA MODAL DUMMY,300000.0,,4800000,300000.0,0.0,Pemasukan,Penyesuaian Modal,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,False
+2026-01-07,BELI PERALATAN OPERASIONAL,,950000.0,3850000,0.0,950000.0,Pengeluaran,Pembelian Peralatan Usaha,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-01-07,BELANJA BAHAN BAKU AWAL,,750000.0,3100000,0.0,750000.0,Pengeluaran,Pembelian Bahan Baku,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-01-08,BELANJA BAHAN BAKU,,192000.0,2908000,0.0,192000.0,Pengeluaran,Pembelian Bahan Baku,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-01-09,PENJUALAN,306000.0,,3214000,306000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-01-10,PENJUALAN DI RUMAH,155000.0,,3369000,155000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-01-10,BELANJA BAHAN BAKU,,180000.0,3189000,0.0,180000.0,Pengeluaran,Pembelian Bahan Baku,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-01-11,PENJUALAN DI KERKOF,379000.0,,3568000,379000.0,0.0,Pemasukan,Pendapatan Penjualan,Kerkof,Belum Dikonfirmasi,True,False
+2026-01-12,PENJUALAN,183000.0,,3751000,183000.0,0.0,Pemasukan,Pendapatan Penjualan,Tidak Diketahui,Belum Dikonfirmasi,True,False
+2026-01-13,PENJUALAN,235000.0,,3986000,235000.0,0.0,Pemasukan,Pendapatan Penjualan,Tidak Diketahui,Belum Dikonfirmasi,True,False
+2026-01-14,PENGELUARAN OPERASIONAL,,45000.0,3941000,0.0,45000.0,Pengeluaran,Biaya Operasional,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-01-15,PENJUALAN,200000.0,,4141000,200000.0,0.0,Pemasukan,Pendapatan Penjualan,Tidak Diketahui,Belum Dikonfirmasi,True,False
+2026-01-16,PENJUALAN,209000.0,,4350000,209000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-01-16,PENGELUARAN OPERASIONAL,,64000.0,4286000,0.0,64000.0,Pengeluaran,Biaya Operasional,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-01-17,PENJUALAN,120000.0,,4406000,120000.0,0.0,Pemasukan,Pendapatan Penjualan,Tidak Diketahui,Belum Dikonfirmasi,True,False
+2026-01-18,PENJUALAN DI RUMAH,360000.0,,4766000,360000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-01-18,BELANJA BAHAN BAKU,,216000.0,4550000,0.0,216000.0,Pengeluaran,Pembelian Bahan Baku,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-01-19,PENJUALAN,191000.0,,4741000,191000.0,0.0,Pemasukan,Pendapatan Penjualan,Tidak Diketahui,Belum Dikonfirmasi,True,False
+2026-01-19,PENGELUARAN OPERASIONAL,,37000.0,4704000,0.0,37000.0,Pengeluaran,Biaya Operasional,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-01-21,PENJUALAN DI RUMAH,206000.0,,4910000,206000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-01-21,PENGELUARAN OPERASIONAL,,66000.0,4844000,0.0,66000.0,Pengeluaran,Biaya Operasional,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-01-22,PENJUALAN DI RUMAH,158000.0,,5002000,158000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-01-23,PENJUALAN,252000.0,,5254000,252000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-01-24,PENJUALAN,132000.0,,5386000,132000.0,0.0,Pemasukan,Pendapatan Penjualan,Tidak Diketahui,Belum Dikonfirmasi,True,False
+2026-01-24,PENGELUARAN OPERASIONAL,,83000.0,5303000,0.0,83000.0,Pengeluaran,Biaya Operasional,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-01-25,PENJUALAN DI RUMAH,267000.0,,5570000,267000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-01-25,PENGELUARAN OPERASIONAL,,101000.0,5469000,0.0,101000.0,Pengeluaran,Biaya Operasional,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-01-26,PENJUALAN DI RUMAH,207000.0,,5676000,207000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-01-27,PENJUALAN DI RUMAH,211000.0,,5887000,211000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-01-27,PENGELUARAN OPERASIONAL,,55000.0,5832000,0.0,55000.0,Pengeluaran,Biaya Operasional,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-01-28,PENGELUARAN OPERASIONAL,,148000.0,5684000,0.0,148000.0,Pengeluaran,Biaya Operasional,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-01-28,SELISIH SALDO ASLI,20000.0,,5704000,20000.0,0.0,Pemasukan,Selisih Saldo,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,False
+2026-01-29,PENJUALAN DI RUMAH,144000.0,,5848000,144000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-01-29,PENGELUARAN MODAL,,116000.0,5732000,0.0,116000.0,Pengeluaran,Pengeluaran Modal Usaha,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-01-30,PENJUALAN,169000.0,,5901000,169000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-02-01,PENJUALAN DI RUMAH,376000.0,,6277000,376000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-02-02,PENJUALAN DI RUMAH,127000.0,,6404000,127000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-02-02,BELANJA BAHAN BAKU,,138000.0,6266000,0.0,138000.0,Pengeluaran,Pembelian Bahan Baku,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-02-03,PENJUALAN,175000.0,,6441000,175000.0,0.0,Pemasukan,Pendapatan Penjualan,Tidak Diketahui,Belum Dikonfirmasi,True,False
+2026-02-03,BELANJA BAHAN BAKU,,206000.0,6235000,0.0,206000.0,Pengeluaran,Pembelian Bahan Baku,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-02-04,PENJUALAN DI RUMAH,152000.0,,6387000,152000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-02-05,PENJUALAN DI RUMAH,98000.0,,6485000,98000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-02-05,PENGELUARAN OPERASIONAL,,146000.0,6339000,0.0,146000.0,Pengeluaran,Biaya Operasional,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-02-06,PENJUALAN,173000.0,,6512000,173000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-02-06,PENGELUARAN OPERASIONAL,,73000.0,6439000,0.0,73000.0,Pengeluaran,Biaya Operasional,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-02-07,GAJI KARYAWAN,,450000.0,5989000,0.0,450000.0,Pengeluaran,Gaji Karyawan,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-02-08,PENJUALAN DI RUMAH,225000.0,,6214000,225000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-02-09,PENJUALAN DI RUMAH,206000.0,,6420000,206000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-02-09,PENGELUARAN OPERASIONAL,,145000.0,6275000,0.0,145000.0,Pengeluaran,Biaya Operasional,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-02-11,PENJUALAN,136000.0,,6411000,136000.0,0.0,Pemasukan,Pendapatan Penjualan,Tidak Diketahui,Belum Dikonfirmasi,True,False
+2026-02-11,PENGELUARAN OPERASIONAL,,40000.0,6371000,0.0,40000.0,Pengeluaran,Biaya Operasional,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-02-12,PENJUALAN DI RUMAH,,,6371000,,,Nominal Tidak Tercatat,Pendapatan Penjualan,Rumah,Tidak Ada Transaksi,False,False
+2026-02-13,PENGELUARAN OPERASIONAL,,59000.0,6312000,0.0,59000.0,Pengeluaran,Biaya Operasional,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-02-14,PENJUALAN DI RUMAH,129000.0,,6441000,129000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-02-15,PENJUALAN DI RUMAH,242000.0,,6683000,242000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-02-16,PENJUALAN DI RUMAH,171000.0,,6854000,171000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-02-16,BELANJA BAHAN BAKU,,217000.0,6637000,0.0,217000.0,Pengeluaran,Pembelian Bahan Baku,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-02-17,PENJUALAN DI RUMAH,233000.0,,6870000,233000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-02-17,PENGELUARAN OPERASIONAL,,93000.0,6777000,0.0,93000.0,Pengeluaran,Biaya Operasional,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-02-18,PENGELUARAN OPERASIONAL,,133000.0,6644000,0.0,133000.0,Pengeluaran,Biaya Operasional,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-02-20,PENJUALAN,293000.0,,6937000,293000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-02-21,PENJUALAN DI RUMAH,205000.0,,7142000,205000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-02-22,PENJUALAN DI KERKOF,514000.0,,7656000,514000.0,0.0,Pemasukan,Pendapatan Penjualan,Kerkof,Belum Dikonfirmasi,True,False
+2026-02-22,BELANJA BAHAN BAKU,,89000.0,7567000,0.0,89000.0,Pengeluaran,Pembelian Bahan Baku,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-02-23,PENJUALAN DI RUMAH,109000.0,,7676000,109000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-02-23,PENGELUARAN OPERASIONAL,,232000.0,7444000,0.0,232000.0,Pengeluaran,Biaya Operasional,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-02-24,PENJUALAN,133000.0,,7577000,133000.0,0.0,Pemasukan,Pendapatan Penjualan,Tidak Diketahui,Belum Dikonfirmasi,True,False
+2026-02-25,PENGELUARAN OPERASIONAL,,38000.0,7539000,0.0,38000.0,Pengeluaran,Biaya Operasional,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-02-26,PENJUALAN DI RUMAH,190000.0,,7729000,190000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-02-26,PENGELUARAN OPERASIONAL,,191000.0,7538000,0.0,191000.0,Pengeluaran,Biaya Operasional,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-02-27,PENJUALAN,182000.0,,7720000,182000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-02-27,SELISIH SALDO ASLI,36000.0,,7756000,36000.0,0.0,Pemasukan,Selisih Saldo,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,False
+2026-02-28,PENJUALAN DI RUMAH,105000.0,,7861000,105000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-02-28,BELANJA BAHAN BAKU,,124000.0,7737000,0.0,124000.0,Pengeluaran,Pembelian Bahan Baku,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-03-01,PENJUALAN DI RUMAH,353000.0,,8090000,353000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-03-02,PENJUALAN,89000.0,,8179000,89000.0,0.0,Pemasukan,Pendapatan Penjualan,Tidak Diketahui,Belum Dikonfirmasi,True,False
+2026-03-03,PENJUALAN,101000.0,,8280000,101000.0,0.0,Pemasukan,Pendapatan Penjualan,Tidak Diketahui,Belum Dikonfirmasi,True,False
+2026-03-03,PENGELUARAN OPERASIONAL,,252000.0,8028000,0.0,252000.0,Pengeluaran,Biaya Operasional,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-03-04,PENJUALAN DI RUMAH,210000.0,,8238000,210000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-03-04,PENGELUARAN MODAL,,39000.0,8199000,0.0,39000.0,Pengeluaran,Pengeluaran Modal Usaha,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-03-05,PENJUALAN,214000.0,,8413000,214000.0,0.0,Pemasukan,Pendapatan Penjualan,Tidak Diketahui,Belum Dikonfirmasi,True,False
+2026-03-06,PENJUALAN,235000.0,,8648000,235000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-03-07,PENJUALAN,149000.0,,8797000,149000.0,0.0,Pemasukan,Pendapatan Penjualan,Tidak Diketahui,Belum Dikonfirmasi,True,False
+2026-03-07,PENGELUARAN OPERASIONAL,,182000.0,8615000,0.0,182000.0,Pengeluaran,Biaya Operasional,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-03-08,PENJUALAN DI RUMAH,270000.0,,8885000,270000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-03-08,PENGELUARAN MODAL,,219000.0,8666000,0.0,219000.0,Pengeluaran,Pengeluaran Modal Usaha,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-03-09,PENJUALAN DI RUMAH,95000.0,,8761000,95000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-03-09,GAJI KARYAWAN,,450000.0,8311000,0.0,450000.0,Pengeluaran,Gaji Karyawan,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-03-10,PENJUALAN DI RUMAH,133000.0,,8444000,133000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-03-10,BELANJA BAHAN BAKU,,72000.0,8372000,0.0,72000.0,Pengeluaran,Pembelian Bahan Baku,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-03-11,PENJUALAN DI RUMAH,151000.0,38000.0,8485000,151000.0,38000.0,Transaksi Campuran,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,True
+2026-03-12,PENJUALAN,94000.0,,8579000,94000.0,0.0,Pemasukan,Pendapatan Penjualan,Tidak Diketahui,Belum Dikonfirmasi,True,False
+2026-03-12,PENGELUARAN OPERASIONAL,,168000.0,8411000,0.0,168000.0,Pengeluaran,Biaya Operasional,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-03-13,PENJUALAN,213000.0,,8624000,213000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-03-13,PENGELUARAN OPERASIONAL,,232000.0,8392000,0.0,232000.0,Pengeluaran,Biaya Operasional,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-03-14,PENJUALAN DI RUMAH,113000.0,,8505000,113000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-03-14,PENGELUARAN OPERASIONAL,,164000.0,8341000,0.0,164000.0,Pengeluaran,Biaya Operasional,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-03-15,PENJUALAN DI KERKOF,417000.0,,8758000,417000.0,0.0,Pemasukan,Pendapatan Penjualan,Kerkof,Belum Dikonfirmasi,True,False
+2026-03-15,PENGELUARAN OPERASIONAL,,223000.0,8535000,0.0,223000.0,Pengeluaran,Biaya Operasional,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-03-16,PENJUALAN DI RUMAH,100000.0,,8635000,100000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-03-19,PENJUALAN,206000.0,,8841000,206000.0,0.0,Pemasukan,Pendapatan Penjualan,Tidak Diketahui,Belum Dikonfirmasi,True,False
+2026-03-19,PENGELUARAN OPERASIONAL,,151000.0,8690000,0.0,151000.0,Pengeluaran,Biaya Operasional,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-03-20,PENJUALAN,224000.0,,8914000,224000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-03-20,PENGELUARAN MODAL,,95000.0,8819000,0.0,95000.0,Pengeluaran,Pengeluaran Modal Usaha,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-03-21,PENJUALAN DI RUMAH,150000.0,,8969000,150000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-03-21,PENGELUARAN OPERASIONAL,,117000.0,8852000,0.0,117000.0,Pengeluaran,Biaya Operasional,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-03-22,PENJUALAN DI CFD,498000.0,,9350000,498000.0,0.0,Pemasukan,Pendapatan Penjualan,CFD,Belum Dikonfirmasi,True,False
+2026-03-22,PENGELUARAN TAK TERDUGA,,241000.0,9109000,0.0,241000.0,Pengeluaran,Pengeluaran Tidak Terduga,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-03-23,PENJUALAN,168000.0,,9277000,168000.0,0.0,Pemasukan,Pendapatan Penjualan,Tidak Diketahui,Belum Dikonfirmasi,True,False
+2026-03-24,PENJUALAN DI RUMAH,210000.0,,9487000,210000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-03-24,PENGELUARAN MODAL,,100000.0,9387000,0.0,100000.0,Pengeluaran,Pengeluaran Modal Usaha,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-03-25,PENGELUARAN MODAL,,229000.0,9158000,0.0,229000.0,Pengeluaran,Pengeluaran Modal Usaha,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-03-26,PENJUALAN,100000.0,,9258000,100000.0,0.0,Pemasukan,Pendapatan Penjualan,Tidak Diketahui,Belum Dikonfirmasi,True,False
+2026-03-27,PENJUALAN,300000.0,,9558000,300000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-03-27,PENGELUARAN TAK TERDUGA,,215000.0,9343000,0.0,215000.0,Pengeluaran,Pengeluaran Tidak Terduga,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-03-28,PENJUALAN DI RUMAH,206000.0,,9549000,206000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-03-29,PENGELUARAN OPERASIONAL,,56000.0,9493000,0.0,56000.0,Pengeluaran,Biaya Operasional,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-03-29,SELISIH SALDO ASLI,33000.0,,9526000,33000.0,0.0,Pemasukan,Selisih Saldo,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,False
+2026-03-30,PENJUALAN DI RUMAH,174000.0,,9700000,174000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-03-30,PENGELUARAN OPERASIONAL,,207000.0,9493000,0.0,207000.0,Pengeluaran,Biaya Operasional,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-03-31,PENGELUARAN OPERASIONAL,,245000.0,9248000,0.0,245000.0,Pengeluaran,Biaya Operasional,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-04-01,PENJUALAN DI RUMAH,103000.0,,9351000,103000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-04-01,PENGELUARAN MODAL,,129000.0,9222000,0.0,129000.0,Pengeluaran,Pengeluaran Modal Usaha,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-04-03,PENJUALAN,294000.0,,9516000,294000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-04-04,PENJUALAN,134000.0,,9650000,134000.0,0.0,Pemasukan,Pendapatan Penjualan,Tidak Diketahui,Belum Dikonfirmasi,True,False
+2026-04-04,PENGELUARAN OPERASIONAL,,246000.0,9404000,0.0,246000.0,Pengeluaran,Biaya Operasional,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-04-05,PENJUALAN DI CFD,510000.0,,9914000,510000.0,0.0,Pemasukan,Pendapatan Penjualan,CFD,Belum Dikonfirmasi,True,False
+2026-04-07,PENJUALAN DI RUMAH,238000.0,,10152000,238000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-04-08,BELANJA BAHAN BAKU,,178000.0,9974000,0.0,178000.0,Pengeluaran,Pembelian Bahan Baku,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-04-08,GAJI KARYAWAN,,450000.0,9524000,0.0,450000.0,Pengeluaran,Gaji Karyawan,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-04-09,PENJUALAN DI RUMAH,176000.0,,9700000,176000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-04-10,PENJUALAN,223000.0,,9923000,223000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-04-11,PENJUALAN,154000.0,,10077000,154000.0,0.0,Pemasukan,Pendapatan Penjualan,Tidak Diketahui,Belum Dikonfirmasi,True,False
+2026-04-11,BELANJA BAHAN BAKU,,211000.0,9866000,0.0,211000.0,Pengeluaran,Pembelian Bahan Baku,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-04-12,PENJUALAN DI RUMAH,396000.0,,10262000,396000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-04-12,BELANJA BAHAN BAKU,,59000.0,10203000,0.0,59000.0,Pengeluaran,Pembelian Bahan Baku,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
+2026-04-14,PENJUALAN DI RUMAH,99000.0,,10302000,99000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-04-15,PENJUALAN DI RUMAH,107000.0,,10409000,107000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-04-16,PENJUALAN DI RUMAH,226000.0,,10635000,226000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-04-17,PENJUALAN,151000.0,,10786000,151000.0,0.0,Pemasukan,Pendapatan Penjualan,Rumah,Belum Dikonfirmasi,True,False
+2026-04-17,PENGELUARAN MODAL,,215000.0,10571000,0.0,215000.0,Pengeluaran,Pengeluaran Modal Usaha,Bukan Transaksi Penjualan,Belum Dikonfirmasi,False,True
